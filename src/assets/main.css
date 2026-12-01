@@ -1,0 +1,22 @@
+:root {
+  --zd-app-bg-color: #ffffff;
+  --zd-app-text-color: #2f3941;
+}
+
+[data-theme='dark'] {
+  --zd-app-bg-color: #151a1e;
+  --zd-app-text-color: #ffffff;
+}
+
+html {
+  overflow-y: auto;
+  background-color: var(--zd-app-bg-color);
+  color: var(--zd-app-text-color);
+}
+
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+}

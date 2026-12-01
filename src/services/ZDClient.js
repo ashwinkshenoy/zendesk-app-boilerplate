@@ -17,6 +17,8 @@ const ZDClient = {
 
   init() {
     CLIENT = ZAFClient.init();
+    // Set color scheme from settings
+    CLIENT.on('colorScheme.changed', colorScheme => this.setAppTheme(colorScheme));
   },
 
   getClient() {
@@ -63,6 +65,14 @@ const ZDClient = {
    */
   async get(getter) {
     return (await CLIENT.get(getter))[getter];
+  },
+
+  /**
+   * Sets a "data-theme" attribute on the html tag
+   * @param {String} base
+   */
+  setAppTheme(base) {
+    document.documentElement.setAttribute('data-theme', base);
   },
 
   /**
