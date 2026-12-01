@@ -1,22 +1,28 @@
 {
   "name": "zendesk-app-boilerplate",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run manifest & vite & npm run serve:zat",
     "manifest": "node build.js",
+    "dev": "npm run manifest & vite & npm run serve:zcli",
+    "dev:zcli": "npm run manifest & vite & npm run serve:zcli",
     "serve:zat": "zat server -c .config.json",
-    "build": "vite build && npm run manifest prod && npm run build:zat",
+    "serve:zcli": "zcli apps:server",
+    "build": "vite build && npm run manifest prod && npm run build:zcli",
+    "build:zcli": "vite build && npm run manifest prod && zcli apps:package ./dist",
     "build:zat": "zat package --path=./dist"
   },
   "dependencies": {
-    "vue": "^3.5.13",
+    "vue": "^3.5.46",
     "zendesk_app_framework_sdk": "^2.0.11"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
-    "vite": "^6.0.3",
-    "vite-plugin-static-copy": "^2.2.0"
+    "@vitejs/plugin-vue": "^6.0.11",
+    "vite": "^8.4.0",
+    "vite-plugin-static-copy": "^4.1.1"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

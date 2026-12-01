@@ -2,8 +2,8 @@ const isProd = process.argv[2] === 'prod';
 const devPath = 'http://localhost:4000';
 
 const manifestData = {
-  name: 'Zendesk Test Apps',
-  version: '1.0',
+  name: 'Zendesk Test App',
+  version: process.env.npm_package_version,
   frameworkVersion: '2.0',
   author: {
     name: 'Ashwin Shenoy',
