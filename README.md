@@ -40,18 +40,20 @@ The scope of this project is a to have a ready to go app boilerplate to start bu
 
 Config settings to run app locally.
 
-Create a `.config.json` file in the root folder.
+Create a `zcli.apps.config.json` file in the root folder.
 
 ```json
 {
-  "IS_PRODUCTION": false
+  "parameters": {
+    "IS_PRODUCTION": false
+  }
 }
 ```
 
 To initialize local development do:
 
 ```
-npm run install
+npm i
 ```
 
 To start development server do:
@@ -71,7 +73,8 @@ All internal icons/ images should be placed as usual, inside `./src/assets/`
 
 #### 📄 Manifest
 
-The `manifest.js` file will include all your configurations for the app.
+- The `manifest.js` file will include all your configurations for the app.
+- Do not edit `manifest.json` file as its generated during build process.
 
 **In Dev:**
 
@@ -82,6 +85,7 @@ The `manifest.js` file will include all your configurations for the app.
 
 - `npm run build` will build `manifest.json` from the manifest.js file for production.
   The entry path will be the actual path. Ex: `assets/index.html`.
+- `/dist/tmp/*` folder will contain the zip file to upload to zendesk instance after build command is run.
 
 Parameters can also be added depending on dev or production in `manifest.js` file
 
@@ -113,7 +117,7 @@ This hidden parameter will help you when you work `secure` settings.
 ```
 
 **Note:**
-This trick will only work if you run `zat server -c config.json`
+This trick will only work if you run `zat server -c config.json` not with zcli as of now.
 
 <br />
 
